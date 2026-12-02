@@ -1,8 +1,5 @@
-import 'dart:io';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:sqflite/sqflite.dart';
-import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:path/path.dart';
 
 class NotesScreen extends StatefulWidget {
@@ -24,12 +21,6 @@ class _NotesScreenState extends State<NotesScreen> {
   }
 
   Future<void> _initDatabase() async {
-    // Initialize the database factory for Desktop platforms (Linux, macOS, Windows)
-    if (!kIsWeb && (Platform.isLinux || Platform.isMacOS || Platform.isWindows)) {
-      sqfliteFfiInit();
-      databaseFactory = databaseFactoryFfi;
-    }
-
     _database = await openDatabase(
       join(await getDatabasesPath(), 'notes_database.db'),
       onCreate: (db, version) {

@@ -1,9 +1,19 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:encrypt/encrypt.dart' as enc;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'notes_screen.dart';
 import 'dev_menu_screen.dart';
+import 'card_vault_screen.dart';
+import 'crypto_wallet_screen.dart';
+
+// Mock backend from docker-compose.yml. Override at build time with
+// --dart-define=DVFA_API_BASE=http://<host>:<port>
+const String _apiBaseUrl = String.fromEnvironment(
+  'DVFA_API_BASE',
+  defaultValue: 'http://127.0.0.1:5000',
+);
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -13,7 +23,8 @@ class DashboardScreen extends StatefulWidget {
 }
 
 class _DashboardScreenState extends State<DashboardScreen> {
-  final String _balance = '\$12,450.00';
+  String _balance = '\$12,450.00';
+  bool _isLive = false;
   final String _accountId = '88888888';
   int _tapCount = 0;
   DateTime? _lastTap;
@@ -26,9 +37,15 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   Future<void> _fetchBalance() async {
     try {
-      final response = await http.get(Uri.parse('http://api.dvfa.local/v1/balance'));
-      if (response.statusCode == 200) {
-        // In a real app, parse the JSON response here.
+      final response = await http
+          .get(Uri.parse('$_apiBaseUrl/v1/balance'))
+          .timeout(const Duration(seconds: 5));
+      if (response.statusCode == 200 && mounted) {
+        final data = jsonDecode(response.body) as Map<String, dynamic>;
+        setState(() {
+          _balance = data['balance'] as String? ?? _balance;
+          _isLive = true;
+        });
       }
     } catch (e) {
       // Silence errors to maintain the UI in this demo scenario.
@@ -171,7 +188,45 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 ),
               ),
             ),
-            const SizedBox(height: 48),
+            Row(
+              children: [
+                Icon(
+                  Icons.circle,
+                  size: 10,
+                  color: _isLive ? Colors.greenAccent : const Color(0xFF778DA9),
+                ),
+                const SizedBox(width: 6),
+                Text(
+                  _isLive ? 'Live balance' : 'Offline (cached balance)',
+                  style: const TextStyle(fontSize: 12, color: Color(0xFF778DA9)),
+                ),
+              ],
+            ),
+            const SizedBox(height: 24),
+            Row(
+              children: [
+                Expanded(
+                  child: _QuickAction(
+                    icon: Icons.fingerprint,
+                    label: 'Card Vault',
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(builder: (context) => const CardVaultScreen()),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: _QuickAction(
+                    icon: Icons.currency_bitcoin,
+                    label: 'Crypto Wallet',
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(builder: (context) => const CryptoWalletScreen()),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 32),
             const Text(
               'Recent Transactions',
               style: TextStyle(
@@ -214,6 +269,28 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _QuickAction extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  const _QuickAction({required this.icon, required this.label, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return OutlinedButton.icon(
+      onPressed: onTap,
+      icon: Icon(icon, color: const Color(0xFFE0E1DD)),
+      label: Text(label, style: const TextStyle(color: Color(0xFFE0E1DD))),
+      style: OutlinedButton.styleFrom(
+        padding: const EdgeInsets.symmetric(vertical: 14),
+        side: const BorderSide(color: Color(0xFF415A77)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
     );
   }

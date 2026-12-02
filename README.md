@@ -1,94 +1,63 @@
-# DVFA - Damn Vulnerable Flutter App (FinTech Edition)
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="DVFA - Damn Vulnerable Flutter App" width="100%">
+</p>
 
-Welcome to the **Damn Vulnerable Flutter App (DVFA)**. This is a modern FinTech-themed mobile application intentionally designed with security vulnerabilities to educate developers and security researchers on mobile security principles.
+<p align="center">
+  <a href="https://github.com/Schmiemandev/dvfa/releases/latest"><img src="https://img.shields.io/github/v/release/Schmiemandev/dvfa?style=flat-square&color=415A77" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/Schmiemandev/dvfa?style=flat-square&color=415A77" alt="MIT license"></a>
+  <img src="https://img.shields.io/badge/Flutter-3.41-02569B?style=flat-square&logo=flutter&logoColor=white" alt="Flutter 3.41">
+  <img src="https://img.shields.io/badge/OWASP-Mobile%20Top%2010%202024-0D1B2A?style=flat-square" alt="OWASP Mobile Top 10 2024">
+  <img src="https://img.shields.io/badge/MASVS-v2-0D1B2A?style=flat-square" alt="MASVS v2">
+</p>
 
-The vulnerabilities in this application are mapped to the **OWASP MASVS (Mobile Application Security Verification Standard)** and the **OWASP Top 10 Mobile Risks**.
+<p align="center">
+  A deliberately vulnerable banking app for learning Flutter security testing.
+</p>
 
-## Disclaimer
-This application is for educational purposes ONLY. Never use the insecure patterns shown here in production applications.
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#challenges">Challenges</a> ·
+  <a href="solutions/README.md">Solutions</a> ·
+  <a href="docs/SETUP.md">Setup</a> ·
+  <a href="CHANGELOG.md">Changelog</a>
+</p>
 
-## How to Play
-There are two ways to assess this application:
+> [!WARNING]
+> DVFA is insecure on purpose. Only install it on test devices you control, and don't copy its code into real apps.
 
-*   **Black-Box Experience**: Download the compiled APK from the Releases tab and test the application blindly without looking at the source code.
-*   **White-Box Experience**: Review the source code for static analysis practice or use it as a reference if you get stuck during your Black-Box assessment.
+## Quick start
 
-## Building from Source
-If you want to compile the application from the source code, you can execute the following command after cloning the repo and installing flutter:
+1. Download `app-release.apk` from the [latest release](https://github.com/Schmiemandev/dvfa/releases/latest) and install it with `adb install app-release.apk`.
+2. Log in with account `88888888`. The PIN is yours to find (Challenge 1).
+3. Pick a challenge below. Go black-box with only the APK, or read the source in `lib/` for white-box testing.
 
-```bash
-flutter build apk --release
-```
+Challenge 3 needs a small mock backend, and some challenges need root or Frida. See [docs/SETUP.md](docs/SETUP.md).
 
-Note regarding Challenge 7 (Reverse Engineering): To ensure the effectiveness of reverse-engineering tools like blutter or reFlutter, the application should be compiled without the `--obfuscate` flag. This ensures that the Dart string pools and class structures remain recoverable during analysis and avoids unnecessary work.
+## Challenges
 
-### iOS Support
-Due to Apple's code-signing requirements, a pre-compiled .ipa is not provided. To assess the iOS version, clone the repository on a macOS machine and build via Xcode:
+Click a challenge for its objective and hints. Everything past the objective is collapsed, so you only see what you open.
 
-```bash
-flutter build ios --no-codesign
-```
+| ID | Challenge | OWASP Mobile Top 10 (2024) | MASVS | Difficulty |
+|:---|:---|:---|:---|:---|
+| 1 | [Insecure Authentication](solutions/01-insecure-authentication.md) | M3: Insecure Authentication/Authorization | MASVS-AUTH | Intermediate |
+| 2 | [Insecure Local Storage](solutions/02-insecure-local-storage.md) | M9: Insecure Data Storage | MASVS-STORAGE | Beginner |
+| 3 | [Insecure Communication](solutions/03-insecure-communication.md) | M5: Insecure Communication | MASVS-NETWORK | Intermediate |
+| 4 | [Client-Side SQL Injection](solutions/04-client-side-sql-injection.md) | M4: Insufficient Input/Output Validation | MASVS-CODE | Intermediate |
+| 5 | [Insecure Deep Link Handling](solutions/05-insecure-deep-link-handling.md) | M4: Insufficient Input/Output Validation | MASVS-PLATFORM | Advanced |
+| 6 | [Security Misconfiguration](solutions/06-security-misconfiguration.md) | M8: Security Misconfiguration | MASVS-CODE | Advanced |
+| 7 | [Insufficient Cryptography](solutions/07-insufficient-cryptography.md) | M10: Insufficient Cryptography | MASVS-CRYPTO | Advanced |
+| 8 | [Inadequate Privacy Controls](solutions/08-inadequate-privacy-controls.md) | M6: Inadequate Privacy Controls | MASVS-STORAGE | Beginner |
+| 9 | [Insecure Authorization](solutions/09-insecure-authorization.md) | M3: Insecure Authentication/Authorization | MASVS-AUTH | Intermediate |
+| 10 | [Insecure Data Leakage](solutions/10-insecure-data-leakage.md) | M9: Insecure Data Storage | MASVS-PLATFORM | Beginner |
+| 11 | [Biometric Authentication Bypass](solutions/11-biometric-authentication-bypass.md) | M3: Insecure Authentication/Authorization | MASVS-AUTH | Advanced |
+| 12 | [Device Integrity Check Bypass](solutions/12-device-integrity-check-bypass.md) | M7: Insufficient Binary Protections | MASVS-RESILIENCE | Advanced |
 
-Note: Challenge 7 (AOT Reverse Engineering) on iOS requires a decrypted binary from a jailbroken device to extract the App framework for analysis.
+**Beginner:** the app and `adb`. **Intermediate:** a proxy or a small script. **Advanced:** reverse engineering or Frida.
 
----
+## Contributing
 
-## Challenge List
+Found a bug, solved a challenge a different way, or have an idea for a new one? Open an issue or a pull request.
 
-**Difficulty Level Criteria**
-*   **Beginner**: Requires basic OS observation and manual interaction.
-*   **Intermediate**: Requires interception proxies (e.g., Burp Suite) or basic script creation.
-*   **Advanced**: Requires reverse-engineering compiled binaries or dynamic instrumentation (e.g., Frida).
+## License
 
-| ID | OWASP Category | Challenge Name | Difficulty |
-|:---|:---|:---|:---|
-| 1 | M3: Insecure Auth | Insecure Authentication | `Intermediate` |
-| 2 | M9: Local Storage | Insecure Local Storage | `Beginner` |
-| 3 | M5: Communication | Insecure Communication | `Intermediate` |
-| 4 | M4: Injection | Client-Side SQL Injection | `Intermediate` |
-| 5 | M1: Platform Usage | Improper Platform Usage | `Advanced` |
-| 6 | M8: Misconfiguration | Security Misconfiguration | `Advanced` |
-| 7 | M10: Cryptography | Insufficient Cryptography | `Advanced` |
-| 8 | M6: Privacy Controls | Inadequate Privacy Controls | `Beginner` |
-| 9 | M7: Authorization | Insecure Authorization | `Intermediate` |
-| 10 | M2/M6: Leakage | Insecure Data Leakage | `Beginner` |
-
-Detailed technical analysis and remediation for all challenges can be found in [SOLUTIONS.md](SOLUTIONS.md).
-
----
-
-## Detailed Objectives
-
-### Challenge 1: Insecure Authentication
-**Objective:** Bypass the login screen by brute-forcing the 4-digit PIN for Account ID "88888888".
-
-### Challenge 2: Insecure Local Storage
-**Objective:** Find where the application stores user credentials locally and extract the plaintext Account ID and PIN after a successful login.
-
-### Challenge 3: Insecure Communication
-**Objective:** Intercept the network traffic between the mobile application and the backend API to view the plaintext balance request from the dashboard. 
-
-*Note: To simulate this challenge locally, start the mock backend using Docker: `docker compose up -d`.*
-
-### Challenge 4: Client-Side SQL Injection
-**Objective:** Exploit the search feature in the "Secure Notes" screen to bypass the query filter and reveal hidden administrator notes.
-
-### Challenge 5: Improper Platform Usage
-**Objective:** Craft a malicious deep link that, when clicked, forces the application to automatically execute a fund transfer without user confirmation.
-
-### Challenge 6: Security Misconfiguration
-**Objective:** Discover and access the hidden "Developer Menu" left behind in the production build to extract the staging API keys.
-
-### Challenge 7: Insufficient Cryptography
-**Objective:** Export the encrypted bank statement from the dashboard, reverse-engineer the compiled Flutter engine binary (libapp.so) to extract the hardcoded AES key, and decrypt the statement.
-
-### Challenge 8: Inadequate Privacy Controls
-**Objective:** Monitor the device's system logs during runtime to intercept sensitive user credentials and transaction data leaked by the application.
-
-### Challenge 9: Insecure Authorization
-**Objective:** Elevate your privileges to access the "Platinum Card Application" by manipulating the application's local authorization state.
-
-### Challenge 10: Insecure Data Leakage
-**Objective:** Exploit the application's lifecycle management by sending the app to the background and extracting the cached OS screenshot containing sensitive financial data. Note for White-Box analysis: There is no explicitly vulnerable code snippet here; the flaw is the architectural failure to implement lifecycle management hooks to obscure the screen.
-
----
+[MIT](LICENSE)

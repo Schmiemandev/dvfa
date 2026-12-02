@@ -3,6 +3,7 @@ services:
     build:
       context: ./backend
     ports:
-      - "5000:5000"
+      # Bound to localhost only: reach it from a device via `adb reverse` (see README).
+      - "127.0.0.1:5000:5000"
     container_name: dvfa-backend
     restart: unless-stopped

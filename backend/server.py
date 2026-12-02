@@ -1,5 +1,5 @@
 # DVFA Mock Backend Server
-# Run (Local): pip install flask && python server.py
+# Run (Local): pip install -r requirements.txt && python server.py
 # Run (Docker): docker compose up -d
 from flask import Flask, jsonify
 
@@ -15,4 +15,4 @@ def get_balance():
     return jsonify(response), 200
 
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    app.run(host="0.0.0.0", port=5000)

@@ -3,17 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:encrypt/encrypt.dart' as enc;
 import 'package:shared_preferences/shared_preferences.dart';
+import 'admin_screen.dart';
+import 'api_client.dart';
+import 'history_screen.dart';
 import 'notes_screen.dart';
 import 'dev_menu_screen.dart';
 import 'card_vault_screen.dart';
 import 'crypto_wallet_screen.dart';
-
-// Mock backend from docker-compose.yml. Override at build time with
-// --dart-define=DVFA_API_BASE=http://<host>:<port>
-const String _apiBaseUrl = String.fromEnvironment(
-  'DVFA_API_BASE',
-  defaultValue: 'http://127.0.0.1:5000',
-);
+import 'premium_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -38,7 +35,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   Future<void> _fetchBalance() async {
     try {
       final response = await http
-          .get(Uri.parse('$_apiBaseUrl/v1/balance'))
+          .get(Uri.parse('$apiBaseUrl/v1/balance'))
           .timeout(const Duration(seconds: 5));
       if (response.statusCode == 200 && mounted) {
         final data = jsonDecode(response.body) as Map<String, dynamic>;
@@ -134,6 +131,18 @@ class _DashboardScreenState extends State<DashboardScreen> {
         title: const Text('Dashboard'),
         centerTitle: true,
         actions: [
+          ValueListenableBuilder<Map<String, dynamic>?>(
+            valueListenable: ApiClient.instance.session,
+            builder: (context, session, _) {
+              if (!ApiClient.instance.isAdmin) return const SizedBox.shrink();
+              return IconButton(
+                icon: const Icon(Icons.admin_panel_settings),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute(builder: (context) => const AdminScreen()),
+                ),
+              );
+            },
+          ),
           IconButton(
             icon: const Icon(Icons.credit_card),
             onPressed: _checkVipStatus,
@@ -150,7 +159,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
           ),
           IconButton(
             icon: const Icon(Icons.logout),
-            onPressed: () => Navigator.of(context).pop(),
+            onPressed: () {
+              ApiClient.instance.logout();
+              Navigator.of(context).pop();
+            },
           ),
         ],
       ),
@@ -221,6 +233,30 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     label: 'Crypto Wallet',
                     onTap: () => Navigator.of(context).push(
                       MaterialPageRoute(builder: (context) => const CryptoWalletScreen()),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: _QuickAction(
+                    icon: Icons.receipt_long,
+                    label: 'History',
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(builder: (context) => const HistoryScreen()),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: _QuickAction(
+                    icon: Icons.workspace_premium,
+                    label: 'Premium',
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(builder: (context) => const PremiumScreen()),
                     ),
                   ),
                 ),

@@ -16,5 +16,8 @@ One file per challenge, so you don't see the others by accident. Each file has t
 | 10 | [Insecure Data Leakage](10-insecure-data-leakage.md) |
 | 11 | [Biometric Authentication Bypass](11-biometric-authentication-bypass.md) |
 | 12 | [Device Integrity Check Bypass](12-device-integrity-check-bypass.md) |
+| 13 | [Broken Object Level Authorization (IDOR)](13-broken-object-level-authorization.md) |
+| 14 | [Forged Session Token](14-forged-session-token.md) |
+| 15 | [Dart Reverse Engineering](15-dart-reverse-engineering.md) |
 
 Found a different way to solve one, or a mistake in a write-up? Open an issue or a PR.

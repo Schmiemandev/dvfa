@@ -31,7 +31,7 @@
 2. Log in with account `88888888`. The PIN is yours to find (Challenge 1).
 3. Pick a challenge below. Go black-box with only the APK, or read the source in `lib/` for white-box testing.
 
-Challenge 3 needs a small mock backend, and some challenges need root or Frida. See [docs/SETUP.md](docs/SETUP.md).
+Challenges 3, 13 and 14 need a small mock backend, and some challenges need root or Frida. See [docs/SETUP.md](docs/SETUP.md).
 
 ## Challenges
 
@@ -51,6 +51,9 @@ Click a challenge for its objective and hints. Everything past the objective is 
 | 10 | [Insecure Data Leakage](solutions/10-insecure-data-leakage.md) | M9: Insecure Data Storage | MASVS-PLATFORM | Beginner |
 | 11 | [Biometric Authentication Bypass](solutions/11-biometric-authentication-bypass.md) | M3: Insecure Authentication/Authorization | MASVS-AUTH | Advanced |
 | 12 | [Device Integrity Check Bypass](solutions/12-device-integrity-check-bypass.md) | M7: Insufficient Binary Protections | MASVS-RESILIENCE | Advanced |
+| 13 | [Broken Object Level Authorization (IDOR)](solutions/13-broken-object-level-authorization.md) | M3: Insecure Authentication/Authorization | MASVS-AUTH | Intermediate |
+| 14 | [Forged Session Token](solutions/14-forged-session-token.md) | M1: Improper Credential Usage | MASVS-CRYPTO | Intermediate |
+| 15 | [Dart Reverse Engineering](solutions/15-dart-reverse-engineering.md) | M7: Insufficient Binary Protections | MASVS-RESILIENCE | Advanced |
 
 **Beginner:** the app and `adb`. **Intermediate:** a proxy or a small script. **Advanced:** reverse engineering or Frida.
 

@@ -1,7 +1,9 @@
+import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:crypto/crypto.dart';
+import 'api_client.dart';
 import 'dashboard_screen.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -44,6 +46,10 @@ class _LoginScreenState extends State<LoginScreen> {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString('account_id', accountId);
       await prefs.setString('pin', pin);
+
+      // Start an API session in the background. Screens that need the
+      // backend retry with the saved credentials if this fails.
+      unawaited(ApiClient.instance.login(accountId, pin).catchError((_) {}));
 
       if (mounted) {
         Navigator.of(context).pushReplacement(

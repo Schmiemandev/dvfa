@@ -2,6 +2,18 @@
 
 All notable changes to DVFA are documented in this file.
 
+## [1.2.0] - 2026-12-02
+
+### Added
+- **Challenge 13: Broken Object Level Authorization (IDOR)** (M3 / MASVS-AUTH). Read the CEO's transactions through an API endpoint that checks the token but not who owns the account. The login endpoint also has no rate limiting.
+- **Challenge 14: Forged Session Token** (M1 / MASVS-CRYPTO). Pull the JWT signing key out of the app and sign an admin token to reach the customer list.
+- **Challenge 15: Dart Reverse Engineering** (M7 / MASVS-RESILIENCE). Recover the Premium activation algorithm from the compiled Dart code with blutter and write a keygen. The code isn't stored in the app, so `strings` doesn't help.
+- New *History*, *Premium* and admin-only *Bank Admin* screens.
+- The mock backend now has token-based login (`POST /v1/auth/login`), per-account transactions and an admin endpoint. `/v1/balance` for Challenge 3 is unchanged.
+
+### Changed
+- The app starts an API session in the background after login. Challenge 1's local PIN check is unchanged.
+
 ## [1.1.0] - 2026-12-02
 
 ### Added

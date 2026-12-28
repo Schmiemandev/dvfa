@@ -20,4 +20,6 @@ One file per challenge, so you don't see the others by accident. Each file has t
 | 14 | [Forged Session Token](14-forged-session-token.md) |
 | 15 | [Dart Reverse Engineering](15-dart-reverse-engineering.md) |
 
+The [MASWE mapping](MASWE.md) lists the weaknesses in each challenge.
+
 Found a different way to solve one, or a mistake in a write-up? Open an issue or a PR.

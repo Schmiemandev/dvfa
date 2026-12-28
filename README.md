@@ -57,6 +57,8 @@ Click a challenge for its objective and hints. Everything past the objective is 
 
 **Beginner:** the app and `adb`. **Intermediate:** a proxy or a small script. **Advanced:** reverse engineering or Frida.
 
+The challenges are also mapped to [OWASP MASWE](solutions/MASWE.md) weaknesses (contains spoilers).
+
 ## Contributing
 
 Found a bug, solved a challenge a different way, or have an idea for a new one? Open an issue or a pull request.

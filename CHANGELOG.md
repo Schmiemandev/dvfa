@@ -6,6 +6,7 @@ All notable changes to DVFA are documented in this file.
 
 ### Added
 - **Transfer** button on the Dashboard. The transfer screen could only be opened through the deep link from Challenge 5, but the Challenge 8 write-up told players to make a transfer.
+- [MASWE mapping](solutions/MASWE.md) for all challenges.
 - Widget tests for logging out and for the Transfer button.
 
 ### Fixed

@@ -6,11 +6,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'admin_screen.dart';
 import 'api_client.dart';
 import 'history_screen.dart';
+import 'login_screen.dart';
 import 'notes_screen.dart';
 import 'dev_menu_screen.dart';
 import 'card_vault_screen.dart';
 import 'crypto_wallet_screen.dart';
 import 'premium_screen.dart';
+import 'transfer_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -161,7 +163,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
             icon: const Icon(Icons.logout),
             onPressed: () {
               ApiClient.instance.logout();
-              Navigator.of(context).pop();
+              Navigator.of(context).pushAndRemoveUntil(
+                MaterialPageRoute(builder: (context) => const LoginScreen()),
+                (route) => false,
+              );
             },
           ),
         ],
@@ -262,7 +267,18 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 ),
               ],
             ),
-            const SizedBox(height: 32),
+            const SizedBox(height: 12),
+            SizedBox(
+              width: double.infinity,
+              child: _QuickAction(
+                icon: Icons.send,
+                label: 'Transfer',
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute(builder: (context) => const TransferScreen()),
+                ),
+              ),
+            ),
+            const SizedBox(height: 24),
             const Text(
               'Recent Transactions',
               style: TextStyle(

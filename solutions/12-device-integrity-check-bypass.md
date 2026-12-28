@@ -60,7 +60,7 @@ There are several checks, but they all feed into one method that returns a boole
 
 **Option B: patch the APK (no root, no Frida)**
 
-3. Decode it:
+3. Decode it with a current version of [apktool](https://apktool.org/). Version 2.7.0, which some Linux distributions still package, can't rebuild this APK. 3.0.3 works.
    ```
    apktool d app-release.apk -o dvfa
    ```

@@ -2,6 +2,16 @@
 
 All notable changes to DVFA are documented in this file.
 
+## [1.2.1] - 2026-12-28
+
+### Added
+- **Transfer** button on the Dashboard. The transfer screen could only be opened through the deep link from Challenge 5, but the Challenge 8 write-up told players to make a transfer.
+- Widget tests for logging out and for the Transfer button.
+
+### Fixed
+- Logging out from the Dashboard left a black screen. It now returns to the login screen. Thanks to saulvh for reporting it.
+- `docs/SETUP.md` and Challenge 12 now say that apktool 2.7.0 can't rebuild the APK.
+
 ## [1.2.0] - 2026-12-02
 
 ### Added

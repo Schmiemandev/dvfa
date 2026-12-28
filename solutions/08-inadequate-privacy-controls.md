@@ -29,7 +29,7 @@ Log in and make a transfer, then search the log for `DEBUG`.
    ```
    DEBUG [Auth]: Attempting login for account 88888888 with PIN: 1234
    ```
-3. Make a transfer and the recipient and amount show up too:
+3. Tap **Transfer** on the Dashboard, send $50 to `12345678`, and the recipient and amount show up too:
    ```
    DEBUG [Transfer]: Executing transfer of $50 to 12345678
    ```

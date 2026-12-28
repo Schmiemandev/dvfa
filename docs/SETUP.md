@@ -38,7 +38,7 @@ adb uninstall com.schmiemandev.dvfa
 adb install app-release.objection.apk
 ```
 
-The patched app waits on a blank screen at startup until you connect with `frida -U -n Gadget -l <script>.js`. objection needs `apktool`, `zipalign` and `apksigner` on your PATH.
+The patched app waits on a blank screen at startup until you connect with `frida -U -n Gadget -l <script>.js`. objection needs `apktool`, `zipalign` and `apksigner` on your PATH. Use a current apktool: version 2.7.0, which some Linux distributions still package, can't rebuild this APK, and objection may still report success. 3.0.3 works.
 
 ## Mock backend
 
